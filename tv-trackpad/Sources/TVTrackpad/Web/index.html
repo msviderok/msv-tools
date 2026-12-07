@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>TV Trackpad</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="status-group">
+        <span id="statusDot" class="dot"></span>
+        <span id="rttLabel" class="rtt">--</span>
+      </div>
+      <div class="top-actions">
+        <button id="jumpTvBtn" class="pill-btn" title="Jump cursor to TV">TV</button>
+        <button id="lockTvBtn" class="pill-btn" title="Lock cursor to TV">Lock</button>
+        <button id="dimBtn" class="icon-btn" title="Dim screen">☾</button>
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main id="pad" class="pad">
+      <div id="padHint" class="pad-hint">
+        1-finger move · tap click · 2-finger scroll/right-click · 3-finger spaces
+      </div>
+      <div id="gestureToast" class="gesture-toast"></div>
+      <div id="dragBadge" class="drag-badge">DRAGGING</div>
+    </main>
+
+    <div id="keyboardBar" class="keyboard-bar hidden">
+      <input id="kbInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type to Mac…" />
+      <div class="kb-keys">
+        <button class="kb-btn" data-key="53">Esc</button>
+        <button class="kb-btn" data-key="48">Tab</button>
+        <button class="kb-btn" data-key="51">⌫</button>
+        <button class="kb-btn" data-key="36">↵</button>
+      </div>
+    </div>
+
+    <footer class="media-bar">
+      <button class="media-btn" data-media="3" title="Volume Down">🔉</button>
+      <button class="media-btn" data-media="4" title="Mute">🔇</button>
+      <button class="media-btn primary" data-media="1" title="Play / Pause">⏯</button>
+      <button class="media-btn" data-media="2" title="Volume Up">🔊</button>
+      <button class="media-btn" data-media="8" title="Seek Back">⏪</button>
+      <button class="media-btn" data-media="9" title="Seek Forward">⏩</button>
+      <button class="media-btn" data-media="5" title="Fullscreen">⛶</button>
+      <button class="media-btn" data-media="6" title="Escape">Esc</button>
+      <button id="kbToggleBtn" class="media-btn" title="Keyboard">⌨</button>
+    </footer>
+  </div>
+
+  <!-- Dim overlay for dark-room bed use (touches still pass through when dismissed or tap to wake) -->
+  <div id="dimOverlay" class="dim-overlay hidden">
+    <span>Tap to brighten</span>
+  </div>
+
+  <!-- Settings Sheet -->
+  <div id="settingsSheet" class="sheet hidden">
+    <div class="sheet-card">
+      <div class="sheet-header">
+        <h2>Trackpad Settings</h2>
+        <button id="closeSettingsBtn" class="icon-btn">✕</button>
+      </div>
+
+      <label class="setting-row">
+        <span>Sensitivity <strong id="sensVal">1.6×</strong></span>
+        <input id="sensSlider" type="range" min="0.5" max="3.5" step="0.1" value="1.6" />
+      </label>
+
+      <label class="setting-row">
+        <span>Acceleration <strong id="accelVal">0.5</strong></span>
+        <input id="accelSlider" type="range" min="0" max="1.5" step="0.1" value="0.5" />
+      </label>
+
+      <label class="setting-toggle">
+        <span>Natural scrolling</span>
+        <input id="naturalScrollToggle" type="checkbox" checked />
+      </label>
+
+      <label class="setting-toggle">
+        <span>Natural 3-finger swipes</span>
+        <input id="naturalSwipeToggle" type="checkbox" checked />
+      </label>
+
+      <label class="setting-toggle">
+        <span>Keep screen awake</span>
+        <input id="wakeLockToggle" type="checkbox" checked />
+      </label>
+
+      <div class="sheet-actions">
+        <button id="jumpMacBtn" class="pill-btn">Jump to MacBook</button>
+        <button id="reconnectBtn" class="pill-btn">Reconnect</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

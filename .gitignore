@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+*.app/
+*.dSYM/
+
+# Scratch
+temp/
+
+# SwiftPM
+.build/
+.swiftpm/
+
+# Rust
+target/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+*.iml
+.idea/

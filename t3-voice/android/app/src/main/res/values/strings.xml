@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">T3 Voice</string>
+    <string name="volume_shortcut">T3 Voice volume shortcut</string>
+    <string name="volume_shortcut_description">Press both volume keys together to start listening or toggle standby. T3 Voice uses volume key events only.</string>
+    <string name="media_access">T3 Voice media control</string>
+    <string name="widget_description">Toggle T3 Voice listening on or off without opening the app.</string>
+</resources>
